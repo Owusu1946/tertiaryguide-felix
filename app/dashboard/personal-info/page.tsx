@@ -21,6 +21,8 @@ export default function PersonalInfoPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [avatarSaving, setAvatarSaving] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const storedEmail =
@@ -278,11 +280,9 @@ export default function PersonalInfoPage() {
             autoComplete="email"
             value={emailValue}
             onChange={(event) =>
-              setInfo((prev) => ({
-                username: prev?.username ?? "",
-                email: event.target.value,
-                phone: prev?.phone ?? "",
-              }))
+              setInfo((prev) =>
+                prev ? { ...prev, email: event.target.value } : prev,
+              )
             }
             className={inputClass}
           />
